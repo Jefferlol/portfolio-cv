@@ -1,0 +1,19 @@
+# wrangler.toml — Cloudflare Pages + Pages Functions
+# Docs: https://developers.cloudflare.com/pages/functions/wrangler-configuration/
+
+name = "portfolio-cv"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "dist"
+
+[vars]
+TO_EMAIL = "contact@jefferlol.online"
+FROM_EMAIL = "noreply@jefferlol.online"
+FROM_NAME = "Portfolio — Jefferson Zambrano"
+
+# Secrets que debes configurar en Cloudflare Pages Dashboard > Settings > Environment variables
+# (o vía CLI con `npx wrangler pages secret put <NAME>`):
+#   RESEND_API_KEY
+#   TURNSTILE_SECRET_KEY
+#
+# Variable de build (pública para el frontend):
+#   PUBLIC_TURNSTILE_SITE_KEY

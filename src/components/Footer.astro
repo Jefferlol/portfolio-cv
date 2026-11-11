@@ -1,0 +1,32 @@
+---
+import { PROFILE } from '@/data/portfolio';
+const currentYear = new Date().getFullYear();
+---
+<footer class="bg-secondary/40 border-t border-border">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-7 flex flex-col sm:flex-row justify-between items-center gap-4">
+    <p class="text-sm text-muted-foreground">
+      © {currentYear} {PROFILE.fullName}
+    </p>
+    <div class="flex items-center gap-5">
+      <a
+        href={PROFILE.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs text-muted-foreground hover:text-primary transition-colors"
+      >
+        GitHub Repo
+      </a>
+      <a
+        href={PROFILE.websiteUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs text-muted-foreground hover:text-primary transition-colors"
+      >
+        jefferlol.online
+      </a>
+      <span class="text-xs text-primary font-medium">
+        Astro · Cloudflare Pages
+      </span>
+    </div>
+  </div>
+</footer>

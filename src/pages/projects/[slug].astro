@@ -1,0 +1,86 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+
+export async function getStaticPaths() {
+  const projectEntries = await getCollection('projects');
+  return projectEntries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<Layout
+  title={`${entry.data.title} — Jefferson Zambrano Chung`}
+  description={entry.data.summary}
+>
+  <Navbar />
+  <main class="px-5 md:px-8 py-14 md:py-20">
+    <article class="max-w-3xl mx-auto">
+      <a
+        href="/#projects"
+        class="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-primary mb-8 transition-colors"
+      >
+        ← Volver a proyectos
+      </a>
+
+      <header class="mb-10 pb-8 border-b border-border">
+        <span class="inline-block text-xs font-medium text-primary bg-brand-50 dark:bg-brand-900/40 border border-brand-200 dark:border-brand-700/60 px-2.5 py-0.5 rounded-full mb-3">
+          {entry.data.date}
+        </span>
+        <h1 class="font-headline text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-3">
+          {entry.data.title}
+        </h1>
+        <p class="text-base text-muted-foreground leading-relaxed mb-5">
+          {entry.data.subtitle}
+        </p>
+
+        <div class="flex flex-wrap gap-1.5 mb-5">
+          {entry.data.tags.map((tag) => (
+            <span class="chip-brand">{tag}</span>
+          ))}
+        </div>
+
+        {(entry.data.liveUrl || entry.data.repoUrl) && (
+          <div class="flex flex-wrap gap-3">
+            {entry.data.liveUrl && (
+              <a
+                href={entry.data.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold bg-primary text-primary-foreground px-3.5 py-2 rounded-xl hover:bg-primary/90 transition-colors"
+              >
+                Ver sitio en vivo ↗
+              </a>
+            )}
+            {entry.data.repoUrl && (
+              <a
+                href={entry.data.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold border border-border px-3.5 py-2 rounded-xl hover:border-primary/40 hover:text-primary transition-colors"
+              >
+                Código en GitHub ↗
+              </a>
+            )}
+          </div>
+        )}
+      </header>
+
+      <div class="space-y-5 text-muted-foreground leading-relaxed [&>h2]:font-headline [&>h2]:text-xl [&>h2]:font-bold [&>h2]:text-foreground [&>h2]:pt-4 [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:space-y-3 [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:space-y-2 [&_strong]:text-foreground [&_code]:font-mono [&_code]:text-xs [&_code]:bg-secondary [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded">
+        <Content />
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>

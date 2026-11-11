@@ -1,0 +1,49 @@
+import { History } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Reveal, SectionHeader } from '@/components/MotionPrimitives';
+import { EXPERIENCES } from '@/data/portfolio';
+
+export default function ExperienceSection() {
+  return (
+    <section id="experience" className="px-5 md:px-8 py-20 bg-background">
+      <div className="max-w-6xl mx-auto">
+        <SectionHeader icon={<History className="w-6 h-6" />} title="Experiencia" />
+
+        <div className="relative pl-8 space-y-7">
+          <div className="absolute left-[5px] top-2 bottom-2 w-0.5 bg-gradient-to-b from-primary via-brand-400 to-brand-200 dark:to-brand-900/30 rounded-full" />
+
+          {EXPERIENCES.map((exp, idx) => (
+            <Reveal key={exp.role + exp.period} delay={idx * 0.06} className="relative">
+              <div className="tl-dot" />
+              <Badge variant="brand" className="mb-3 font-semibold">
+                {exp.period}
+              </Badge>
+              <Card className="hover:shadow-md hover:-translate-y-0.5">
+                <CardContent className="p-6">
+                  <h3 className="font-headline font-semibold text-foreground text-base mb-0.5">
+                    {exp.role}
+                  </h3>
+                  <p className="text-xs text-muted-foreground mb-4">
+                    {exp.company} · {exp.location}
+                  </p>
+                  <div className="grid sm:grid-cols-2 gap-2.5">
+                    {exp.highlights.map((item) => (
+                      <div
+                        key={item}
+                        className="flex items-start gap-2 text-sm text-muted-foreground"
+                      >
+                        <span className="text-primary mt-0.5 shrink-0 text-xs">▸</span>
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

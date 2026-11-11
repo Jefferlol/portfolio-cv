@@ -1,0 +1,41 @@
+---
+title: "NetSleep Dashboard"
+subtitle: "Monitoreo de Red Local, DNS 24h y Telemetría de Ancho de Banda en Tiempo Real"
+date: "2026"
+summary: "Aplicación React + TypeScript para observar dispositivos activos en red local, dominios consultados, tasas de subida/bajada en bps–Gbps y detección de inactividad."
+tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Recharts", "CORS Proxy", "Real-Time"]
+metrics:
+  - label: "Actualización"
+    value: "Cada 15s"
+  - label: "Zona horaria"
+    value: "UTC → Lima"
+  - label: "Métricas"
+    value: "bps – Gbps"
+---
+
+import { MetricGrid, TechCallout } from '@/components/mdx/CaseStudyBlocks';
+
+<MetricGrid metrics={frontmatter.metrics} client:load />
+
+## El Problema
+
+Necesitaba visibilidad inmediata sobre qué dispositivos estaban realmente activos en mi red doméstica/laboratorio, qué dominios consultaban y cuánto ancho de banda físico consumían — distinguiendo equipos en reposo (*"sueño" de red*) de dispositivos activos sin tráfico DNS reciente.
+
+## Evolución Técnica
+
+1. **Fase 1 — Monitor de consultas DNS**
+   - Construcción de un histograma de 24 horas en **Recharts** para detectar ventanas de inactividad.
+   - Conversión precisa de marcas temporales del servidor DNS de `UTC` a `America/Lima`.
+
+2. **Fase 2 — Telemetría del Router en Vivo**
+   - Integración de tasas de subida/bajada en vivo (escalado dinámico de `bps` a `Gbps`) y detección de banda Wi-Fi por dispositivo (`2.4 GHz` / `5 GHz`).
+   - Detección combinada de clientes conectados a nivel físico aun cuando no emitan peticiones DNS recientes.
+
+3. **Retos resueltos en ingeniería**
+   - **Bypass de CORS en desarrollo**: Configuración de proxy inverso en **Vite** hacia la API local sin modificar el firmware del dispositivo origen.
+   - **Manejo defensivo de payloads heterogéneos**: Normalización tipada en **TypeScript** ante respuestas inconsistentes entre endpoints del router y del servidor DNS.
+   - **Polling no bloqueante**: Ciclo de auto-refresco cada **15 segundos** optimizado para mantener fluida la interfaz.
+
+<TechCallout title="Aprendizaje clave" badge="Observabilidad">
+Combinar fuentes de red (DNS + métricas de enlace físico del router) elimina falsos negativos al auditar actividad real en infraestructura on-premise.
+</TechCallout>

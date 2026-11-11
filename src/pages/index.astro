@@ -1,0 +1,28 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Navbar from '@/components/Navbar.astro';
+import HeroSection from '@/components/HeroSection';
+import AboutSection from '@/components/AboutSection';
+import ExperienceSection from '@/components/ExperienceSection';
+import ProjectsSection from '@/components/ProjectsSection';
+import SkillsSection from '@/components/SkillsSection';
+import EducationSection from '@/components/EducationSection';
+import ContactSection from '@/components/ContactSection';
+import Footer from '@/components/Footer.astro';
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+---
+
+<Layout>
+  <Navbar />
+  <main>
+    <HeroSection client:load />
+    <AboutSection client:visible />
+    <ExperienceSection client:visible />
+    <ProjectsSection client:visible />
+    <SkillsSection client:visible />
+    <EducationSection client:visible />
+    <ContactSection turnstileSiteKey={turnstileSiteKey} client:visible />
+  </main>
+  <Footer />
+</Layout>

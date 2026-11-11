@@ -1,0 +1,120 @@
+---
+// src/components/Navbar.astro
+import ThemeToggle from './ThemeToggle.tsx';
+---
+<header
+  id="navbar"
+  class="sticky top-0 z-50 w-full bg-background/90 backdrop-blur-md border-b border-border transition-shadow"
+>
+  <div class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-4">
+
+    <!-- Logo -->
+    <a href="#hero" class="flex items-center gap-2.5 shrink-0">
+      <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+        <span class="font-headline text-xs font-bold text-primary-foreground">JZ</span>
+      </div>
+      <span class="font-headline font-semibold text-foreground text-sm hidden sm:block">
+        Jefferson Zambrano
+      </span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-5">
+      {[
+        ['#about',      'Perfil'],
+        ['#experience', 'Experiencia'],
+        ['#projects',   'Proyectos'],
+        ['#skills',     'Skills'],
+        ['#education',  'Formación'],
+        ['#contact',    'Contacto'],
+      ].map(([href, label]) => (
+        <a
+          href={href}
+          class="text-sm text-muted-foreground hover:text-primary transition-colors"
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Right -->
+    <div class="flex items-center gap-2 shrink-0">
+      <a
+        href="/Cv.pdf"
+        download
+        class="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-primary border border-primary/30 hover:bg-primary/5 px-3 py-1.5 rounded-lg transition-colors"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        CV
+      </a>
+
+      <!-- Theme toggle (React island) -->
+      <ThemeToggle client:load />
+
+      <!-- Mobile hamburger -->
+      <button
+        id="menuToggle"
+        aria-label="Abrir menú"
+        class="md:hidden w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-accent transition-colors"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu overlay -->
+<div
+  id="mobileMenu"
+  class="hidden fixed inset-0 z-40 bg-background/97 backdrop-blur flex-col items-center justify-center gap-7"
+>
+  <button
+    id="menuClose"
+    class="absolute top-5 right-5 w-9 h-9 flex items-center justify-center rounded-lg text-muted-foreground hover:bg-accent"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+
+  {[
+    ['#about',      'Perfil'],
+    ['#experience', 'Experiencia'],
+    ['#projects',   'Proyectos'],
+    ['#skills',     'Skills'],
+    ['#education',  'Formación'],
+    ['#contact',    'Contacto'],
+  ].map(([href, label]) => (
+    <a
+      href={href}
+      class="font-headline text-2xl font-semibold text-foreground hover:text-primary transition-colors"
+    >
+      {label}
+    </a>
+  ))}
+
+  <a
+    href="/Cv.pdf"
+    download
+    class="mt-2 flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors"
+  >
+    Descargar CV
+  </a>
+</div>
+
+<script>
+  const toggle   = document.getElementById('menuToggle')!;
+  const closeBtn = document.getElementById('menuClose')!;
+  const menu     = document.getElementById('mobileMenu')!;
+
+  const open  = () => { menu.classList.replace('hidden', 'flex'); document.body.style.overflow = 'hidden'; };
+  const close = () => { menu.classList.replace('flex', 'hidden'); document.body.style.overflow = ''; };
+
+  toggle.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+
+  // Navbar shadow on scroll
+  const navbar = document.getElementById('navbar')!;
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('shadow-sm', window.scrollY > 10);
+  }, { passive: true });
+</script>

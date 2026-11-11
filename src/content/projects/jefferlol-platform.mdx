@@ -1,0 +1,47 @@
+---
+title: "Plataforma Web & Gestión de Infraestructura Cloud"
+subtitle: "jefferlol.online — Arquitectura Zero-Cost con Astro, Cloudflare & AI-Augmented Dev"
+date: "May 2026"
+summary: "Arquitectura web estática con Islands Architecture, seguridad perimetral en Cloudflare, Email Routing corporativo, Turnstile + Resend serverless y CI/CD automático desde GitHub."
+tags: ["Astro", "TypeScript", "Tailwind CSS", "shadcn/ui", "Cloudflare Pages", "Cloudflare Turnstile", "Resend", "CI/CD"]
+liveUrl: "https://jefferlol.online"
+repoUrl: "https://github.com/Jefferlol/portfolio-cv"
+metrics:
+  - label: "Costo operativo"
+    value: "$0 / mes"
+  - label: "Renderizado"
+    value: "Static + Islands"
+  - label: "Despliegue"
+    value: "Auto CI/CD"
+---
+
+import { MetricGrid, TechCallout } from '@/components/mdx/CaseStudyBlocks';
+
+<MetricGrid metrics={frontmatter.metrics} client:load />
+
+## Contexto y Objetivo
+
+Necesitaba una plataforma profesional bajo dominio propio (**jefferlol.online**) capaz de reflejar mi perfil híbrido en **DevOps e Ingeniería de Software**, manteniendo una latencia mínima, seguridad perimetral y **$0 en costos de infraestructura**.
+
+## Arquitectura e Implementación
+
+1. **Frontend Estático + Islands Architecture (Astro + TypeScript)**
+   - Astro compila las secciones de contenido a HTML puro sin sobrecarga innecesaria de JavaScript en el navegador.
+   - Se hidratan únicamente las islas interactivas necesarias (`ThemeToggle`, animaciones con Framer Motion y el formulario con `shadcn/ui` + Radix UI).
+   - Casos de estudio documentados nativamente en **MDX** con componentes React tipados.
+
+2. **AI-Augmented Development**
+   - Flujos estructurados con LLMs (*prompt engineering* técnico) para acelerar el prototipado, refactorización de componentes accesibles y validación de edge cases.
+
+3. **Infraestructura Perimetral Cloudflare**
+   - **DNS & SSL/TLS**: Gestión completa de registros `A`, `CNAME`, `TXT` y `MX`, con cifrado extremo a extremo y mitigación de tráfico malicioso.
+   - **Email Routing**: Enrutamiento corporativo hacia `contact@jefferlol.online` sin contratar servidores SMTP adicionales.
+   - **Seguridad sin fricción**: Protección anti-spam en el formulario mediante **Cloudflare Turnstile**.
+
+4. **Backend Serverless (`POST /api/contact`)**
+   - Implementado directamente en **Cloudflare Pages Functions** (`functions/api/contact.ts`).
+   - Valida el token de Turnstile contra `siteverify` en el edge y despacha correos HTML transaccionales vía **Resend API**.
+
+<TechCallout title="Pipeline CI/CD Automatizado" badge="GitOps">
+Cada `git push` a la rama principal en GitHub dispara la compilación automática en Cloudflare Pages, publicando la versión de producción en segundos y generando *preview deployments* aislados por rama o Pull Request.
+</TechCallout>
