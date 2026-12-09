@@ -4,12 +4,12 @@ import ThemeToggle from './ThemeToggle.tsx';
 ---
 <header
   id="navbar"
-  class="sticky top-0 z-50 w-full bg-background/90 backdrop-blur-md border-b border-border transition-shadow"
+  class="sticky top-0 z-40 w-full bg-background/90 backdrop-blur-md border-b border-border transition-shadow"
 >
-  <div class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-4">
+  <div class="max-w-6xl mx-auto px-4 sm:px-5 md:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
 
     <!-- Logo -->
-    <a href="#hero" class="flex items-center gap-2.5 shrink-0">
+    <a href="/#hero" class="flex items-center gap-2.5 shrink-0">
       <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
         <span class="font-headline text-xs font-bold text-primary-foreground">JZ</span>
       </div>
@@ -21,12 +21,12 @@ import ThemeToggle from './ThemeToggle.tsx';
     <!-- Desktop nav -->
     <nav class="hidden md:flex items-center gap-5">
       {[
-        ['#about',      'Perfil'],
-        ['#experience', 'Experiencia'],
-        ['#projects',   'Proyectos'],
-        ['#skills',     'Skills'],
-        ['#education',  'Formación'],
-        ['#contact',    'Contacto'],
+        ['/#about',      'Perfil'],
+        ['/#experience', 'Experiencia'],
+        ['/#projects',   'Proyectos'],
+        ['/#skills',     'Skills'],
+        ['/#education',  'Formación'],
+        ['/#contact',    'Contacto'],
       ].map(([href, label]) => (
         <a
           href={href}
@@ -39,6 +39,14 @@ import ThemeToggle from './ThemeToggle.tsx';
 
     <!-- Right -->
     <div class="flex items-center gap-2 shrink-0">
+      <button
+        type="button"
+        data-open-contact
+        class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 px-3 py-1.5 rounded-lg transition-colors"
+      >
+        Contactar
+      </button>
+
       <a
         href="/Cv.pdf"
         download
@@ -66,55 +74,70 @@ import ThemeToggle from './ThemeToggle.tsx';
 <!-- Mobile menu overlay -->
 <div
   id="mobileMenu"
-  class="hidden fixed inset-0 z-40 bg-background/97 backdrop-blur flex-col items-center justify-center gap-7"
+  class="hidden fixed inset-0 z-50 bg-background/97 backdrop-blur flex-col items-center justify-center gap-6"
 >
   <button
     id="menuClose"
-    class="absolute top-5 right-5 w-9 h-9 flex items-center justify-center rounded-lg text-muted-foreground hover:bg-accent"
+    aria-label="Cerrar menú"
+    class="absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-lg text-muted-foreground hover:bg-accent"
   >
     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
 
   {[
-    ['#about',      'Perfil'],
-    ['#experience', 'Experiencia'],
-    ['#projects',   'Proyectos'],
-    ['#skills',     'Skills'],
-    ['#education',  'Formación'],
-    ['#contact',    'Contacto'],
+    ['/#about',      'Perfil'],
+    ['/#experience', 'Experiencia'],
+    ['/#projects',   'Proyectos'],
+    ['/#skills',     'Skills'],
+    ['/#education',  'Formación'],
+    ['/#contact',    'Contacto'],
   ].map(([href, label]) => (
     <a
       href={href}
-      class="font-headline text-2xl font-semibold text-foreground hover:text-primary transition-colors"
+      class="font-headline text-xl font-semibold text-foreground hover:text-primary transition-colors"
     >
       {label}
     </a>
   ))}
 
-  <a
-    href="/Cv.pdf"
-    download
-    class="mt-2 flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors"
-  >
-    Descargar CV
-  </a>
+  <div class="flex items-center gap-3 mt-2">
+    <a
+      href="/Cv.pdf"
+      download
+      class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors"
+    >
+      Descargar CV
+    </a>
+    <a
+      href="/admin"
+      class="text-xs font-medium text-muted-foreground border border-border px-3.5 py-2.5 rounded-xl hover:text-primary"
+    >
+      Admin
+    </a>
+  </div>
 </div>
 
 <script>
-  const toggle   = document.getElementById('menuToggle')!;
-  const closeBtn = document.getElementById('menuClose')!;
-  const menu     = document.getElementById('mobileMenu')!;
+  const toggle   = document.getElementById('menuToggle');
+  const closeBtn = document.getElementById('menuClose');
+  const menu     = document.getElementById('mobileMenu');
 
-  const open  = () => { menu.classList.replace('hidden', 'flex'); document.body.style.overflow = 'hidden'; };
-  const close = () => { menu.classList.replace('flex', 'hidden'); document.body.style.overflow = ''; };
+  const open  = () => { menu?.classList.replace('hidden', 'flex'); document.body.style.overflow = 'hidden'; };
+  const close = () => { menu?.classList.replace('flex', 'hidden'); document.body.style.overflow = ''; };
 
-  toggle.addEventListener('click', open);
-  closeBtn.addEventListener('click', close);
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+  toggle?.addEventListener('click', open);
+  closeBtn?.addEventListener('click', close);
+  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+
+  document.querySelectorAll('[data-open-contact]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('open-quick-contact'));
+    });
+  });
 
   // Navbar shadow on scroll
-  const navbar = document.getElementById('navbar')!;
+  const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
-    navbar.classList.toggle('shadow-sm', window.scrollY > 10);
+    navbar?.classList.toggle('shadow-sm', window.scrollY > 10);
   }, { passive: true });
 </script>

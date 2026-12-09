@@ -34,7 +34,7 @@ Necesitaba visibilidad inmediata sobre qué dispositivos estaban realmente activ
 3. **Retos resueltos en ingeniería**
    - **Bypass de CORS en desarrollo**: Configuración de proxy inverso en **Vite** hacia la API local sin modificar el firmware del dispositivo origen.
    - **Manejo defensivo de payloads heterogéneos**: Normalización tipada en **TypeScript** ante respuestas inconsistentes entre endpoints del router y del servidor DNS.
-   - **Polling no bloqueante**: Ciclo de auto-refresco cada **15 segundos** optimizado para mantener fluida la interfaz.
+   - **Polling no bloqueante y despliegue seguro**: Ciclo de auto-refresco cada **15 segundos**, build estático servido desde el propio servicio y acceso validado con TLS automático y Basic Auth sobre túnel **WireGuard**.
 
 <TechCallout title="Aprendizaje clave" badge="Observabilidad">
 Combinar fuentes de red (DNS + métricas de enlace físico del router) elimina falsos negativos al auditar actividad real en infraestructura on-premise.

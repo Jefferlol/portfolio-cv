@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Cpu,
   Code2,
@@ -25,40 +26,78 @@ const ICON_MAP: Record<SkillCategory['icon'], React.ReactNode> = {
 };
 
 export default function SkillsSection() {
+  const [activeId, setActiveId] = useState<string>(SKILL_CATEGORIES[0].id);
+
   return (
-    <section id="skills" className="px-5 md:px-8 py-20 bg-background">
+    <section id="skills" className="px-4 sm:px-5 md:px-8 py-11 md:py-20 bg-background">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
-          icon={<Cpu className="w-6 h-6" />}
+          icon={<Cpu className="w-5 h-5 md:w-6 md:h-6" />}
           title="Habilidades Técnicas"
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {SKILL_CATEGORIES.map((category, idx) => (
-            <Reveal key={category.title} delay={idx * 0.04}>
-              <Card className="h-full hover:shadow-md hover:-translate-y-0.5">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-2 mb-4">
-                    {ICON_MAP[category.icon]}
-                    <h3 className="font-headline font-semibold text-foreground text-sm">
-                      {category.title}
-                    </h3>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {category.skills.map((skill) => (
-                      <span
-                        key={skill.name}
-                        className={skill.highlighted ? 'skill-brand' : 'skill-muted'}
-                      >
-                        {skill.name}
-                      </span>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </Reveal>
+        {/* Mobile category selector tabs (avoids 6 stacked cards on small screens) */}
+        <div className="flex sm:hidden gap-2 overflow-x-auto pb-2 mb-4 -mx-1 px-1">
+          {SKILL_CATEGORIES.map((category) => (
+            <button
+              key={category.id}
+              type="button"
+              onClick={() => setActiveId(category.id)}
+              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+                activeId === category.id
+                  ? 'bg-primary text-primary-foreground border-primary'
+                  : 'bg-card text-muted-foreground border-border'
+              }`}
+            >
+              {category.title}
+            </button>
           ))}
+          <button
+            type="button"
+            onClick={() => setActiveId('all')}
+            className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+              activeId === 'all'
+                ? 'bg-primary text-primary-foreground border-primary'
+                : 'bg-card text-muted-foreground border-border'
+            }`}
+          >
+            Ver todas
+          </button>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+          {SKILL_CATEGORIES.map((category, idx) => {
+            const visibleOnMobile = activeId === 'all' || activeId === category.id;
+            return (
+              <Reveal
+                key={category.id}
+                delay={idx * 0.04}
+                className={visibleOnMobile ? 'block' : 'hidden sm:block'}
+              >
+                <Card className="h-full hover:shadow-md hover:-translate-y-0.5">
+                  <CardContent className="p-4 sm:p-6">
+                    <div className="flex items-center gap-2 mb-3.5">
+                      {ICON_MAP[category.icon]}
+                      <h3 className="font-headline font-semibold text-foreground text-sm">
+                        {category.title}
+                      </h3>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {category.skills.map((skill) => (
+                        <span
+                          key={skill.name}
+                          className={skill.highlighted ? 'skill-brand' : 'skill-muted'}
+                        >
+                          {skill.name}
+                        </span>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

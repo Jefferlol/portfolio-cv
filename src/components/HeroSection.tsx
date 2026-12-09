@@ -13,48 +13,64 @@ import { Badge } from '@/components/ui/badge';
 import { PROFILE, STATS } from '@/data/portfolio';
 
 export default function HeroSection() {
+  const openQuickContact = () => {
+    window.dispatchEvent(new CustomEvent('open-quick-contact'));
+  };
+
   return (
     <section
       id="hero"
-      className="pt-14 pb-20 md:pt-20 md:pb-28 px-5 md:px-8 bg-background border-b border-border/50"
+      className="pt-7 pb-10 md:pt-20 md:pb-24 px-4 sm:px-5 md:px-8 bg-background border-b border-border/50"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
           {/* Left column */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="order-2 md:order-1"
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="order-1"
           >
-            <Badge
-              variant="success"
-              className="mb-6 px-3 py-1.5 gap-2 text-xs font-semibold"
-            >
-              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse-green" />
-              {PROFILE.status}
-            </Badge>
+            {/* Mobile compact identity header */}
+            <div className="flex items-center gap-4 md:block mb-4 md:mb-0">
+              <img
+                src={PROFILE.photoPath}
+                alt={PROFILE.fullName}
+                width={84}
+                height={84}
+                className="w-20 h-20 rounded-2xl object-cover border-2 border-primary/60 shadow-md shrink-0 md:hidden"
+              />
+              <div className="min-w-0">
+                <Badge
+                  variant="success"
+                  className="mb-2 md:mb-6 px-2.5 py-1 gap-1.5 text-[11px] font-semibold"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse-green" />
+                  {PROFILE.status}
+                </Badge>
 
-            <h1 className="font-headline text-4xl md:text-5xl lg:text-[3.4rem] font-bold text-foreground leading-[1.12] tracking-tight mb-4">
-              {PROFILE.name}
-              <br />
-              <span className="text-primary">{PROFILE.lastName}</span>
-            </h1>
+                <h1 className="font-headline text-2xl sm:text-3xl md:text-5xl lg:text-[3.4rem] font-bold text-foreground leading-[1.12] tracking-tight md:mb-4">
+                  {PROFILE.name}{' '}
+                  <br className="hidden md:block" />
+                  <span className="text-primary">{PROFILE.lastName}</span>
+                </h1>
+              </div>
+            </div>
 
-            <p className="text-base text-muted-foreground mb-8 leading-relaxed">
+            <p className="text-sm md:text-base text-muted-foreground mb-5 md:mb-8 leading-relaxed">
               {PROFILE.role}
               <br />
               <span className="text-foreground/90 font-medium">{PROFILE.tagline}</span>
             </p>
 
             {/* Stats */}
-            <div className="flex gap-8 mb-10 pb-8 border-b border-border">
+            <div className="grid grid-cols-3 gap-4 mb-6 md:mb-10 pb-5 md:pb-8 border-b border-border max-w-md">
               {STATS.map((stat) => (
                 <div key={stat.label}>
-                  <div className="font-headline text-3xl font-bold text-primary">
+                  <div className="font-headline text-2xl md:text-3xl font-bold text-primary">
                     {stat.value}
                   </div>
-                  <div className="text-[11px] text-muted-foreground uppercase tracking-widest mt-0.5">
+                  <div className="text-[10px] md:text-[11px] text-muted-foreground uppercase tracking-wider mt-0.5">
                     {stat.label}
                   </div>
                 </div>
@@ -62,34 +78,54 @@ export default function HeroSection() {
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-wrap gap-3">
-              <Button asChild>
-                <a href="#contact">
-                  <Mail className="w-4 h-4" />
-                  Contáctame
-                </a>
+            <div className="flex flex-wrap gap-2.5">
+              <Button size="sm" className="md:h-10 md:px-5 md:text-sm" onClick={openQuickContact}>
+                <Mail className="w-4 h-4" />
+                Contáctame
               </Button>
-              <Button variant="outline" asChild>
+              <Button variant="outline" size="sm" className="md:h-10 md:px-5 md:text-sm" asChild>
                 <a href="#projects">
                   <FolderGit2 className="w-4 h-4" />
-                  Ver proyectos
+                  Proyectos
                 </a>
               </Button>
-              <Button variant="outline" asChild>
+              <Button variant="outline" size="sm" className="md:h-10 md:px-5 md:text-sm" asChild>
                 <a href={PROFILE.cvPath} download>
                   <Download className="w-4 h-4" />
-                  Descargar CV
+                  CV
                 </a>
               </Button>
             </div>
+
+            {/* Mobile quick social row */}
+            <div className="flex md:hidden flex-wrap gap-2 mt-4">
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary border border-border rounded-lg px-2.5 py-1.5"
+              >
+                <Code2 className="w-3.5 h-3.5" />
+                GitHub
+              </a>
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary border border-border rounded-lg px-2.5 py-1.5"
+              >
+                <Briefcase className="w-3.5 h-3.5" />
+                LinkedIn
+              </a>
+            </div>
           </motion.div>
 
-          {/* Right column: Photo + social links */}
+          {/* Right column (desktop showcase) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="order-1 md:order-2 flex flex-col items-center md:items-end gap-5"
+            className="hidden md:flex order-2 flex-col items-end gap-5"
           >
             <div className="relative">
               <img
@@ -97,7 +133,7 @@ export default function HeroSection() {
                 alt={PROFILE.fullName}
                 width={288}
                 height={288}
-                className="w-56 h-56 md:w-64 md:h-64 lg:w-72 lg:h-72 photo-frame"
+                className="w-64 h-64 lg:w-72 lg:h-72 photo-frame"
               />
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -107,12 +143,11 @@ export default function HeroSection() {
               >
                 <BadgeCheck className="w-4 h-4 text-primary" />
                 <span className="text-xs font-semibold text-foreground">
-                  DevOps · Cloud
+                  DevOps · Cloud Híbrida
                 </span>
               </motion.div>
             </div>
 
-            {/* Social links */}
             <div className="flex flex-wrap justify-center gap-2.5">
               <Button variant="outline" size="sm" asChild>
                 <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">

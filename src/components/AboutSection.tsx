@@ -1,22 +1,72 @@
-import { User, MapPin, Mail, Globe, Languages } from 'lucide-react';
+import { useState } from 'react';
+import { User, MapPin, Mail, Globe, Languages, ChevronDown, ChevronUp } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Reveal, SectionHeader } from '@/components/MotionPrimitives';
-import { ABOUT_HASHTAGS, ABOUT_PARAGRAPHS, PROFILE } from '@/data/portfolio';
+import {
+  ABOUT_HASHTAGS,
+  ABOUT_PARAGRAPHS,
+  PROFILE,
+  WORK_METHODOLOGY,
+} from '@/data/portfolio';
 
 export default function AboutSection() {
+  const [expandedMobile, setExpandedMobile] = useState(false);
+
   return (
-    <section id="about" className="px-5 md:px-8 py-20 bg-secondary/40">
+    <section id="about" className="px-4 sm:px-5 md:px-8 py-11 md:py-20 bg-secondary/40">
       <div className="max-w-6xl mx-auto">
-        <SectionHeader icon={<User className="w-6 h-6" />} title="Sobre mí" />
+        <SectionHeader icon={<User className="w-5 h-5 md:w-6 md:h-6" />} title="Sobre mí" />
 
-        <div className="grid md:grid-cols-3 gap-8">
-          <Reveal className="md:col-span-2 space-y-4 text-[0.94rem] text-muted-foreground leading-relaxed">
-            {ABOUT_PARAGRAPHS.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
+        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
+          <Reveal className="md:col-span-2 space-y-4 text-sm md:text-[0.94rem] text-muted-foreground leading-relaxed">
+            <p>{ABOUT_PARAGRAPHS[0]}</p>
 
-            <div className="flex flex-wrap gap-2 pt-2">
+            <div className={expandedMobile ? 'space-y-3' : 'hidden md:block space-y-3'}>
+              {ABOUT_PARAGRAPHS.slice(1).map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setExpandedMobile((v) => !v)}
+              className="md:hidden inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+            >
+              {expandedMobile ? (
+                <>
+                  Mostrar menos <ChevronUp className="w-3.5 h-3.5" />
+                </>
+              ) : (
+                <>
+                  Leer enfoque técnico completo <ChevronDown className="w-3.5 h-3.5" />
+                </>
+              )}
+            </button>
+
+            {/* Modelo de trabajo con IA (from Notion) */}
+            <div className="grid sm:grid-cols-3 gap-2.5 pt-1">
+              {WORK_METHODOLOGY.map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-xl border border-border bg-card/80 p-3 shadow-sm"
+                >
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <span className="font-mono text-[11px] font-bold text-primary">
+                      {item.step}
+                    </span>
+                    <span className="font-headline text-xs font-semibold text-foreground">
+                      {item.title}
+                    </span>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-snug">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 pt-1">
               {ABOUT_HASHTAGS.map((tag) => (
                 <Badge key={tag} variant="brand">
                   {tag}
@@ -27,19 +77,19 @@ export default function AboutSection() {
 
           <Reveal delay={0.08}>
             <Card className="h-full hover:shadow-md">
-              <CardHeader className="pb-4">
+              <CardHeader className="p-4 sm:p-6 pb-3">
                 <CardTitle className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">
                   Datos rápidos
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3.5">
-                <div className="flex items-center gap-3 text-sm text-muted-foreground">
+              <CardContent className="p-4 sm:p-6 pt-0 grid grid-cols-2 md:grid-cols-1 gap-3 text-xs sm:text-sm text-muted-foreground">
+                <div className="flex items-center gap-2.5">
                   <MapPin className="w-4 h-4 text-primary shrink-0" />
-                  <span>{PROFILE.location}</span>
+                  <span className="truncate">{PROFILE.location}</span>
                 </div>
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="flex items-center gap-2.5 hover:text-primary transition-colors min-w-0"
                 >
                   <Mail className="w-4 h-4 text-primary shrink-0" />
                   <span className="truncate">{PROFILE.email}</span>
@@ -48,44 +98,16 @@ export default function AboutSection() {
                   href={PROFILE.websiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="flex items-center gap-2.5 hover:text-primary transition-colors"
                 >
                   <Globe className="w-4 h-4 text-primary shrink-0" />
                   <span>jefferlol.online</span>
                 </a>
-                <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                <div className="flex items-center gap-2.5">
                   <Languages className="w-4 h-4 text-primary shrink-0" />
                   <span>
-                    Español <span className="font-mono text-primary text-xs ml-1">nativo</span>
+                    ES nativo · EN <span className="font-mono text-primary text-xs">B1</span>
                   </span>
-                </div>
-                <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                  <Languages className="w-4 h-4 text-primary shrink-0" />
-                  <span>
-                    Inglés <span className="font-mono text-primary text-xs ml-1">intermedio</span>
-                  </span>
-                </div>
-
-                {/* Language progress */}
-                <div className="mt-5 pt-5 border-t border-border space-y-3">
-                  <div>
-                    <div className="flex justify-between text-xs text-muted-foreground mb-1.5">
-                      <span>Español</span>
-                      <span>100%</span>
-                    </div>
-                    <div className="w-full h-1.5 bg-secondary rounded-full overflow-hidden">
-                      <div className="h-full bg-primary rounded-full w-full" />
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between text-xs text-muted-foreground mb-1.5">
-                      <span>Inglés</span>
-                      <span>55%</span>
-                    </div>
-                    <div className="w-full h-1.5 bg-secondary rounded-full overflow-hidden">
-                      <div className="h-full bg-brand-400 rounded-full w-[55%]" />
-                    </div>
-                  </div>
                 </div>
               </CardContent>
             </Card>

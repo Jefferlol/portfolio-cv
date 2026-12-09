@@ -9,7 +9,6 @@ import {
   Send,
   CheckCircle2,
   AlertCircle,
-  ShieldCheck,
   Loader2,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -17,13 +16,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { Reveal, SectionHeader } from '@/components/MotionPrimitives';
 import { PROFILE } from '@/data/portfolio';
 
@@ -50,11 +42,14 @@ interface ContactSectionProps {
   turnstileSiteKey?: string;
 }
 
+const TOPICS = ['Oportunidad laboral', 'Proyecto / Consultoría', 'Saludo rápido'];
+
 export default function ContactSection({ turnstileSiteKey = '' }: ContactSectionProps) {
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [subject, setSubject] = useState('');
+  const [contact, setContact] = useState('');
+  const [subject, setSubject] = useState('Oportunidad laboral');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState(''); // honeypot
   const [turnstileToken, setTurnstileToken] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
@@ -105,9 +100,9 @@ export default function ContactSection({ turnstileSiteKey = '' }: ContactSection
     setStatus('idle');
     setFeedback('');
 
-    if (!name.trim() || !email.trim() || !subject || !message.trim()) {
+    if (!name.trim() || !contact.trim() || !message.trim()) {
       setStatus('error');
-      setFeedback('Por favor completa todos los campos requeridos.');
+      setFeedback('Completa tu nombre, tu email o WhatsApp y el mensaje.');
       return;
     }
 
@@ -125,9 +120,10 @@ export default function ContactSection({ turnstileSiteKey = '' }: ContactSection
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
-          email: email.trim(),
+          contact: contact.trim(),
           subject,
           message: message.trim(),
+          website,
           turnstileToken,
         }),
       });
@@ -139,10 +135,9 @@ export default function ContactSection({ turnstileSiteKey = '' }: ContactSection
 
       if (response.ok && data.success) {
         setStatus('success');
-        setFeedback('¡Mensaje enviado correctamente! Te responderé pronto.');
+        setFeedback('¡Mensaje enviado directo a mi correo! Te responderé pronto.');
         setName('');
-        setEmail('');
-        setSubject('');
+        setContact('');
         setMessage('');
         setTurnstileToken('');
         if (widgetIdRef.current && window.turnstile) {
@@ -152,127 +147,165 @@ export default function ContactSection({ turnstileSiteKey = '' }: ContactSection
         setStatus('error');
         setFeedback(
           data.error ||
-            'No se pudo enviar el mensaje. Intenta contactarme por WhatsApp o email.'
+            `No se pudo enviar el mensaje. Escríbeme directo a ${PROFILE.email}.`
         );
       }
     } catch {
       setStatus('error');
       setFeedback(
-        'Sin conexión con /api/contact. Verifica el despliegue en Cloudflare Pages o contáctame por email.'
+        `Sin conexión con /api/contact. Escríbeme directo a ${PROFILE.email}.`
       );
     }
   }
 
   return (
-    <section id="contact" className="px-5 md:px-8 py-20 bg-background">
+    <section id="contact" className="px-4 sm:px-5 md:px-8 py-11 md:py-20 bg-background">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
-          icon={<AtSign className="w-6 h-6" />}
+          icon={<AtSign className="w-5 h-5 md:w-6 md:h-6" />}
           title="Contacto"
-          subtitle="¿Tienes un proyecto o una oportunidad? Hablemos directamente o envíame un mensaje."
+          subtitle="Envía tu solicitud directo a mi correo o contáctame por tu canal favorito."
         />
 
-        <div className="grid lg:grid-cols-2 gap-10">
-          {/* Left: Direct channels */}
-          <Reveal className="space-y-4">
-            <a href={PROFILE.whatsappUrl} target="_blank" rel="noopener noreferrer" className="block">
-              <Card className="hover:shadow-md hover:-translate-y-0.5">
-                <CardContent className="p-5 flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-green-50 dark:bg-green-900/20 flex items-center justify-center shrink-0">
-                    <MessageSquare className="w-5 h-5 text-green-600 dark:text-green-400" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wide mb-0.5">
-                      WhatsApp
-                    </p>
-                    <p className="text-sm font-semibold text-foreground">{PROFILE.phone}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </a>
+        <div className="grid lg:grid-cols-2 gap-6 md:gap-10">
+          {/* Left: Compact 2x2 Direct channels */}
+          <Reveal className="space-y-3">
+            <div className="grid grid-cols-2 gap-3">
+              <a href={`mailto:${PROFILE.email}`} className="block">
+                <Card className="h-full hover:shadow-md hover:-translate-y-0.5">
+                  <CardContent className="p-4 flex flex-col gap-2">
+                    <div className="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-900/30 flex items-center justify-center">
+                      <Mail className="w-4 h-4 text-primary" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[10px] text-muted-foreground uppercase tracking-wide">
+                        Email
+                      </p>
+                      <p className="text-xs sm:text-sm font-semibold text-foreground truncate">
+                        {PROFILE.email}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </a>
 
-            <a href={`mailto:${PROFILE.email}`} className="block">
-              <Card className="hover:shadow-md hover:-translate-y-0.5">
-                <CardContent className="p-5 flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-900/30 flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wide mb-0.5">
-                      Email corporativo
-                    </p>
-                    <p className="text-sm font-semibold text-foreground">{PROFILE.email}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </a>
+              <a
+                href={PROFILE.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
+              >
+                <Card className="h-full hover:shadow-md hover:-translate-y-0.5">
+                  <CardContent className="p-4 flex flex-col gap-2">
+                    <div className="w-9 h-9 rounded-xl bg-green-50 dark:bg-green-900/20 flex items-center justify-center">
+                      <MessageSquare className="w-4 h-4 text-green-600 dark:text-green-400" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-muted-foreground uppercase tracking-wide">
+                        WhatsApp
+                      </p>
+                      <p className="text-xs sm:text-sm font-semibold text-foreground">
+                        {PROFILE.phone}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </a>
 
-            <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" className="block">
-              <Card className="hover:shadow-md hover:-translate-y-0.5">
-                <CardContent className="p-5 flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center shrink-0">
-                    <Briefcase className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wide mb-0.5">
-                      LinkedIn
-                    </p>
-                    <p className="text-sm font-semibold text-primary">Conectar en LinkedIn ↗</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </a>
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
+              >
+                <Card className="h-full hover:shadow-md hover:-translate-y-0.5">
+                  <CardContent className="p-4 flex flex-col gap-2">
+                    <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center">
+                      <Briefcase className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-muted-foreground uppercase tracking-wide">
+                        LinkedIn
+                      </p>
+                      <p className="text-xs sm:text-sm font-semibold text-primary">
+                        Ver perfil ↗
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </a>
 
-            <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" className="block">
-              <Card className="hover:shadow-md hover:-translate-y-0.5">
-                <CardContent className="p-5 flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-secondary flex items-center justify-center shrink-0">
-                    <Code2 className="w-5 h-5 text-foreground/80" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wide mb-0.5">
-                      GitHub
-                    </p>
-                    <p className="text-sm font-semibold text-primary">github.com/Jefferlol ↗</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </a>
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
+              >
+                <Card className="h-full hover:shadow-md hover:-translate-y-0.5">
+                  <CardContent className="p-4 flex flex-col gap-2">
+                    <div className="w-9 h-9 rounded-xl bg-secondary flex items-center justify-center">
+                      <Code2 className="w-4 h-4 text-foreground/80" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-muted-foreground uppercase tracking-wide">
+                        GitHub
+                      </p>
+                      <p className="text-xs sm:text-sm font-semibold text-primary">
+                        @Jefferlol ↗
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </a>
+            </div>
 
-            <a
-              href="https://maps.google.com/?q=Av+Pedro+Ruiz+Gallo+2991,+Ate,+Lima,+Peru"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block"
-            >
-              <Card className="hover:shadow-md hover:-translate-y-0.5">
-                <CardContent className="p-5 flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-orange-50 dark:bg-orange-900/20 flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5 text-orange-500 dark:text-orange-400" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wide mb-0.5">
-                      Ubicación
-                    </p>
-                    <p className="text-sm font-semibold text-foreground">{PROFILE.location}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </a>
+            <div className="flex items-center gap-2.5 text-xs text-muted-foreground px-1 pt-1">
+              <MapPin className="w-4 h-4 text-primary shrink-0" />
+              <span>{PROFILE.location} · Disponible para trabajo remoto, híbrido o presencial</span>
+            </div>
           </Reveal>
 
-          {/* Right: Contact form */}
+          {/* Right: Simplified 3-field Contact Form */}
           <Reveal delay={0.08}>
             <Card>
-              <CardContent className="p-6">
-                <h3 className="font-headline font-semibold text-foreground text-lg mb-5">
-                  Envíame un mensaje
+              <CardContent className="p-4 sm:p-6">
+                <h3 className="font-headline font-semibold text-foreground text-base sm:text-lg mb-4">
+                  Envíame una solicitud
                 </h3>
 
-                <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-                  <div className="grid sm:grid-cols-2 gap-4">
+                <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
+                  {/* Honeypot */}
+                  <input
+                    type="text"
+                    name="website"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    className="hidden"
+                    aria-hidden="true"
+                  />
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {TOPICS.map((topic) => (
+                      <button
+                        key={topic}
+                        type="button"
+                        onClick={() => setSubject(topic)}
+                        className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
+                          subject === topic
+                            ? 'bg-primary text-primary-foreground border-primary'
+                            : 'bg-secondary/60 text-muted-foreground border-border hover:text-foreground'
+                        }`}
+                      >
+                        {topic}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-3.5">
                     <div className="space-y-1.5">
-                      <Label htmlFor="f-name">Nombre completo *</Label>
+                      <Label htmlFor="f-name">Nombre o empresa *</Label>
                       <Input
                         id="f-name"
                         name="name"
@@ -283,33 +316,16 @@ export default function ContactSection({ turnstileSiteKey = '' }: ContactSection
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label htmlFor="f-email">Email *</Label>
+                      <Label htmlFor="f-contact">Tu email o WhatsApp *</Label>
                       <Input
-                        id="f-email"
-                        name="email"
-                        type="email"
-                        placeholder="tu@email.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        id="f-contact"
+                        name="contact"
+                        placeholder="tu@email.com o +51..."
+                        value={contact}
+                        onChange={(e) => setContact(e.target.value)}
                         required
                       />
                     </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <Label htmlFor="f-subject">Asunto *</Label>
-                    <Select value={subject} onValueChange={setSubject}>
-                      <SelectTrigger id="f-subject" aria-label="Selecciona un asunto">
-                        <SelectValue placeholder="Selecciona una opción…" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="Oportunidad Laboral">Oportunidad Laboral</SelectItem>
-                        <SelectItem value="Proyecto Freelance">Proyecto Freelance</SelectItem>
-                        <SelectItem value="Consulta Técnica">Consulta Técnica</SelectItem>
-                        <SelectItem value="Colaboración">Colaboración</SelectItem>
-                        <SelectItem value="Otro">Otro</SelectItem>
-                      </SelectContent>
-                    </Select>
                   </div>
 
                   <div className="space-y-1.5">
@@ -317,34 +333,21 @@ export default function ContactSection({ turnstileSiteKey = '' }: ContactSection
                     <Textarea
                       id="f-message"
                       name="message"
-                      placeholder="Cuéntame sobre tu proyecto u oportunidad…"
+                      placeholder="Cuéntame sobre la oportunidad o proyecto…"
+                      className="min-h-[100px]"
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       required
                     />
                   </div>
 
-                  {/* Cloudflare Turnstile Widget */}
-                  {turnstileSiteKey ? (
+                  {turnstileSiteKey && (
                     <div className="pt-1">
                       <div ref={turnstileContainerRef} className="min-h-[65px]" />
                     </div>
-                  ) : (
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground bg-secondary/70 border border-border rounded-xl px-3.5 py-2.5">
-                      <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
-                      <span>
-                        Protegido con <strong>Cloudflare Turnstile</strong> (configura{' '}
-                        <code className="font-mono text-[11px]">PUBLIC_TURNSTILE_SITE_KEY</code> en
-                        Cloudflare Pages).
-                      </span>
-                    </div>
                   )}
 
-                  <Button
-                    type="submit"
-                    disabled={status === 'submitting'}
-                    className="w-full"
-                  >
+                  <Button type="submit" disabled={status === 'submitting'} className="w-full">
                     {status === 'submitting' ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -353,7 +356,7 @@ export default function ContactSection({ turnstileSiteKey = '' }: ContactSection
                     ) : (
                       <>
                         <Send className="w-4 h-4" />
-                        Enviar mensaje
+                        Enviar al correo
                       </>
                     )}
                   </Button>

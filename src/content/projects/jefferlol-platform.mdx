@@ -35,12 +35,12 @@ Necesitaba una plataforma profesional bajo dominio propio (**jefferlol.online**)
 
 3. **Infraestructura Perimetral Cloudflare**
    - **DNS & SSL/TLS**: Gestión completa de registros `A`, `CNAME`, `TXT` y `MX`, con cifrado extremo a extremo y mitigación de tráfico malicioso.
-   - **Email Routing**: Enrutamiento corporativo hacia `contact@jefferlol.online` sin contratar servidores SMTP adicionales.
-   - **Seguridad sin fricción**: Protección anti-spam en el formulario mediante **Cloudflare Turnstile**.
+   - **Email Routing y entrega directa**: Enrutamiento corporativo y envío serverless hacia `jeffersonzambrano777@gmail.com` sin contratar servidores SMTP adicionales.
+   - **Seguridad sin fricción**: Protección anti-spam en el formulario y panel `/admin` protegido con **Google OAuth 2.0** / **Cloudflare Zero Trust Access** conectado a **Cloudflare R2** para imágenes y videos.
 
 4. **Backend Serverless (`POST /api/contact`)**
    - Implementado directamente en **Cloudflare Pages Functions** (`functions/api/contact.ts`).
-   - Valida el token de Turnstile contra `siteverify` en el edge y despacha correos HTML transaccionales vía **Resend API**.
+   - Soporta **Cloudflare Email Routing** (`send_email`), **Resend API**, verificación opcional con Turnstile y alertas instantáneas por Telegram.
 
 <TechCallout title="Pipeline CI/CD Automatizado" badge="GitOps">
 Cada `git push` a la rama principal en GitHub dispara la compilación automática en Cloudflare Pages, publicando la versión de producción en segundos y generando *preview deployments* aislados por rama o Pull Request.

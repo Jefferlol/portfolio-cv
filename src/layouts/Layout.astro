@@ -4,11 +4,13 @@ import '../styles/globals.css';
 export interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title = 'Jefferson Zambrano Chung — DevOps & Software Developer',
-  description = 'DevOps Engineer & Software Developer especializado en automatización, cloud e infraestructura. Lima, Perú.',
+  description = 'DevOps Engineer & Software Developer especializado en cloud híbrida, automatización, observabilidad e infraestructura. Lima, Perú.',
+  noindex = false,
 } = Astro.props;
 ---
 <!doctype html>
@@ -18,6 +20,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="author" content="Jefferson Zambrano Chung" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
