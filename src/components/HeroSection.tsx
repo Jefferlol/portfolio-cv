@@ -20,7 +20,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="pt-7 pb-10 md:pt-20 md:pb-24 px-4 sm:px-5 md:px-8 bg-background border-b border-border/50"
+      className="hero-glow overflow-x-clip pt-7 pb-10 md:pt-20 md:pb-24 px-4 sm:px-5 md:px-8 bg-background border-b border-border/50"
     >
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
@@ -29,7 +29,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="order-1"
+            className="order-1 min-w-0"
           >
             {/* Mobile compact identity header */}
             <div className="flex items-center gap-4 md:block mb-4 md:mb-0">

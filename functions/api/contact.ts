@@ -32,6 +32,31 @@ const ALLOWED_ORIGINS = [
   'http://localhost:8788',
 ];
 
+const MAX_BODY_BYTES = 16_384;
+const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 min
+const RATE_MAX_REQUESTS = 5;
+const ipRateBucket = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  if (!ip) return false;
+  const now = Date.now();
+  const prev = (ipRateBucket.get(ip) || []).filter((ts) => now - ts < RATE_WINDOW_MS);
+  if (prev.length >= RATE_MAX_REQUESTS) {
+    ipRateBucket.set(ip, prev);
+    return true;
+  }
+  prev.push(now);
+  if (ipRateBucket.size > 500) {
+    ipRateBucket.clear();
+  }
+  ipRateBucket.set(ip, prev);
+  return false;
+}
+
+function stripHeaderBreaks(value: string): string {
+  return value.replace(/[\r\n]+/g, ' ').trim();
+}
+
 export async function onRequestOptions({ request }: PagesFunctionContext): Promise<Response> {
   const origin = request.headers.get('Origin') || '';
   return corsResponse(null, 204, origin);
@@ -39,10 +64,42 @@ export async function onRequestOptions({ request }: PagesFunctionContext): Promi
 
 export async function onRequestPost({ request, env }: PagesFunctionContext): Promise<Response> {
   const origin = request.headers.get('Origin') || '';
+  const reqOrigin = new URL(request.url).origin;
+
+  if (origin && origin !== reqOrigin && !ALLOWED_ORIGINS.includes(origin)) {
+    return corsResponse(JSON.stringify({ error: 'Origen no autorizado.' }), 403, origin);
+  }
+
+  const contentLength = Number.parseInt(request.headers.get('Content-Length') || '0', 10);
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return corsResponse(JSON.stringify({ error: 'Solicitud demasiado grande.' }), 413, origin);
+  }
+
+  const clientIp = request.headers.get('CF-Connecting-IP') || '';
+  if (isRateLimited(clientIp)) {
+    return corsResponse(
+      JSON.stringify({
+        error: 'Has enviado demasiados mensajes en poco tiempo. Intenta en unos minutos.',
+      }),
+      429,
+      origin
+    );
+  }
+
+  let rawText: string;
+  try {
+    rawText = await request.text();
+  } catch {
+    return corsResponse(JSON.stringify({ error: 'No se pudo leer la solicitud.' }), 400, origin);
+  }
+
+  if (rawText.length > MAX_BODY_BYTES) {
+    return corsResponse(JSON.stringify({ error: 'Solicitud demasiado grande.' }), 413, origin);
+  }
 
   let body: ContactPayload;
   try {
-    body = (await request.json()) as ContactPayload;
+    body = JSON.parse(rawText) as ContactPayload;
   } catch {
     return corsResponse(JSON.stringify({ error: 'Cuerpo JSON inválido.' }), 400, origin);
   }
@@ -52,9 +109,9 @@ export async function onRequestPost({ request, env }: PagesFunctionContext): Pro
     return corsResponse(JSON.stringify({ success: true }), 200, origin);
   }
 
-  const name = (body.name || '').trim();
-  const contact = (body.contact || body.email || '').trim();
-  const subject = (body.subject || 'Contacto directo').trim();
+  const name = stripHeaderBreaks(body.name || '');
+  const contact = stripHeaderBreaks(body.contact || body.email || '');
+  const subject = stripHeaderBreaks(body.subject || 'Contacto directo');
   const message = (body.message || '').trim();
   const turnstileToken = (body.turnstileToken || '').trim();
 

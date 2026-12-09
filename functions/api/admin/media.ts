@@ -12,6 +12,7 @@ import {
   readMediaManifest,
   sanitizeFilename,
   setPrimaryItem,
+  verifyFileMagicBytes,
   writeMediaManifest,
 } from '../../../src/lib/edge/media-store';
 
@@ -90,11 +91,19 @@ export async function onRequestPost({ request, env }: PagesFunctionContext): Pro
       );
     }
 
+    const fileBuffer = await file.arrayBuffer();
+    if (!verifyFileMagicBytes(fileBuffer, file.type)) {
+      return jsonResponse(
+        { error: 'La firma binaria del archivo no coincide con una imagen o video válido.' },
+        415
+      );
+    }
+
     const safeName = sanitizeFilename(file.name);
     const id = generateId();
     const r2Key = `projects/${projectId}/${Date.now()}-${id}-${safeName}`;
 
-    await env.PORTFOLIO_MEDIA!.put(r2Key, await file.arrayBuffer(), {
+    await env.PORTFOLIO_MEDIA!.put(r2Key, fileBuffer, {
       httpMetadata: {
         contentType: file.type,
         cacheControl: 'public, max-age=31536000, immutable',

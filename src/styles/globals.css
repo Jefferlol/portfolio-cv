@@ -48,15 +48,41 @@
 
 @layer base {
   * { @apply border-border; }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
   body {
     @apply bg-background text-foreground font-body;
     font-feature-settings: 'rlig' 1, 'calt' 1;
+    overflow-x: clip;
+    max-width: 100%;
   }
-  html { scroll-behavior: smooth; }
 
   /* Typography */
   .font-headline { font-family: 'Sora', sans-serif; }
   .font-mono     { font-family: 'JetBrains Mono', monospace; }
+}
+
+/* ---- Subtle ambient hero backdrop ---- */
+.hero-glow {
+  background-image:
+    radial-gradient(60% 55% at 50% 0%, rgb(99 102 241 / 0.14) 0%, transparent 72%);
+}
+.dark .hero-glow {
+  background-image:
+    radial-gradient(65% 60% at 50% 0%, rgb(129 140 248 / 0.18) 0%, transparent 72%);
+}
+
+/* ---- Hide scrollbars on horizontal pill strips ---- */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* ---- Timeline ---- */
@@ -65,8 +91,13 @@
   border: 3px solid hsl(var(--background));
   box-shadow: 0 0 0 2px hsl(var(--primary));
   position: absolute;
-  left: -1.6rem;
+  left: -1.12rem;
   top: 0.35rem;
+}
+@media (min-width: 640px) {
+  .tl-dot {
+    left: -1.6rem;
+  }
 }
 
 /* ---- Photo frame ---- */

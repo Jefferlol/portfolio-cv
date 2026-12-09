@@ -29,7 +29,7 @@ export default function SkillsSection() {
   const [activeId, setActiveId] = useState<string>(SKILL_CATEGORIES[0].id);
 
   return (
-    <section id="skills" className="px-4 sm:px-5 md:px-8 py-11 md:py-20 bg-background">
+    <section id="skills" className="overflow-x-clip px-4 sm:px-5 md:px-8 py-11 md:py-20 bg-background">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           icon={<Cpu className="w-5 h-5 md:w-6 md:h-6" />}
@@ -37,7 +37,7 @@ export default function SkillsSection() {
         />
 
         {/* Mobile category selector tabs (avoids 6 stacked cards on small screens) */}
-        <div className="flex sm:hidden gap-2 overflow-x-auto pb-2 mb-4 -mx-1 px-1">
+        <div className="flex sm:hidden gap-2 overflow-x-auto pb-2 mb-4 no-scrollbar max-w-full">
           {SKILL_CATEGORIES.map((category) => (
             <button
               key={category.id}

@@ -108,7 +108,7 @@ export default function QuickContactModal() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Abrir contacto rápido"
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-3 text-xs sm:text-sm font-semibold shadow-lg shadow-primary/25 hover:bg-primary/90 hover:scale-[1.03] active:scale-[0.98] transition-all"
+        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-3 text-xs sm:text-sm font-semibold shadow-lg shadow-primary/25 hover:bg-primary/90 hover:scale-[1.03] active:scale-[0.98] transition-all"
       >
         <Mail className="w-4 h-4" />
         <span>Contactar</span>

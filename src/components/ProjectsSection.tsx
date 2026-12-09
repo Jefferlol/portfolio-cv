@@ -71,7 +71,7 @@ export default function ProjectsSection() {
   };
 
   return (
-    <section id="projects" className="px-4 sm:px-5 md:px-8 py-11 md:py-20 bg-secondary/40">
+    <section id="projects" className="overflow-x-clip px-4 sm:px-5 md:px-8 py-11 md:py-20 bg-secondary/40">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           icon={<Boxes className="w-5 h-5 md:w-6 md:h-6" />}
@@ -80,7 +80,7 @@ export default function ProjectsSection() {
         />
 
         {/* Category Filter Pills (horizontal scroll on mobile) */}
-        <div className="flex gap-2 overflow-x-auto pb-2 mb-5 md:mb-7 -mx-1 px-1 no-scrollbar">
+        <div className="flex gap-2 overflow-x-auto pb-2 mb-5 md:mb-7 no-scrollbar max-w-full">
           {PROJECT_CATEGORIES.map((cat) => (
             <button
               key={cat.id}
@@ -107,7 +107,7 @@ export default function ProjectsSection() {
             const hasVideo = media.some((m) => m.type === 'video' || m.type === 'embed');
 
             return (
-              <Reveal key={project.id} delay={idx * 0.04}>
+              <Reveal key={project.id} delay={idx * 0.04} className="min-w-0">
                 <Card
                   onClick={() => setSelectedProject(project)}
                   onKeyDown={(e) => {
@@ -118,7 +118,7 @@ export default function ProjectsSection() {
                   }}
                   role="button"
                   tabIndex={0}
-                  className={`h-full cursor-pointer group flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  className={`h-full min-w-0 overflow-hidden cursor-pointer group flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     project.featured
                       ? 'border-brand-200 dark:border-brand-700/60'
                       : 'hover:border-primary/40'

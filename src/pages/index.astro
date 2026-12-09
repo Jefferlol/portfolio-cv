@@ -16,7 +16,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
 <Layout>
   <Navbar />
-  <main class="pb-14 sm:pb-0">
+  <main class="overflow-x-clip pb-16 sm:pb-0">
     <HeroSection client:load />
     <AboutSection client:visible />
     <ExperienceSection client:visible />

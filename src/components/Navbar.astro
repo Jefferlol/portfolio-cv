@@ -4,15 +4,19 @@ import ThemeToggle from './ThemeToggle.tsx';
 ---
 <header
   id="navbar"
-  class="sticky top-0 z-40 w-full bg-background/90 backdrop-blur-md border-b border-border transition-shadow"
+  class="sticky top-0 z-40 w-full bg-background/85 backdrop-blur-lg border-b border-border/80 transition-shadow"
 >
-  <div class="max-w-6xl mx-auto px-4 sm:px-5 md:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
+  <div class="max-w-6xl mx-auto px-4 sm:px-5 md:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
 
     <!-- Logo -->
-    <a href="/#hero" class="flex items-center gap-2.5 shrink-0">
-      <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-        <span class="font-headline text-xs font-bold text-primary-foreground">JZ</span>
-      </div>
+    <a href="/#hero" class="flex items-center gap-2.5 shrink-0 group">
+      <img
+        src="/favicon.svg"
+        alt="JZ"
+        width="32"
+        height="32"
+        class="w-8 h-8 rounded-lg shadow-sm group-hover:scale-105 transition-transform"
+      />
       <span class="font-headline font-semibold text-foreground text-sm hidden sm:block">
         Jefferson Zambrano
       </span>
@@ -74,7 +78,7 @@ import ThemeToggle from './ThemeToggle.tsx';
 <!-- Mobile menu overlay -->
 <div
   id="mobileMenu"
-  class="hidden fixed inset-0 z-50 bg-background/97 backdrop-blur flex-col items-center justify-center gap-6"
+  class="hidden fixed inset-0 z-50 bg-background/97 backdrop-blur-md flex-col items-center justify-center gap-6 px-6"
 >
   <button
     id="menuClose"

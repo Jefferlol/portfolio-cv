@@ -14,12 +14,12 @@ export default function AboutSection() {
   const [expandedMobile, setExpandedMobile] = useState(false);
 
   return (
-    <section id="about" className="px-4 sm:px-5 md:px-8 py-11 md:py-20 bg-secondary/40">
+    <section id="about" className="overflow-x-clip px-4 sm:px-5 md:px-8 py-11 md:py-20 bg-secondary/40">
       <div className="max-w-6xl mx-auto">
         <SectionHeader icon={<User className="w-5 h-5 md:w-6 md:h-6" />} title="Sobre mí" />
 
         <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-          <Reveal className="md:col-span-2 space-y-4 text-sm md:text-[0.94rem] text-muted-foreground leading-relaxed">
+          <Reveal className="md:col-span-2 min-w-0 space-y-4 text-sm md:text-[0.94rem] text-muted-foreground leading-relaxed">
             <p>{ABOUT_PARAGRAPHS[0]}</p>
 
             <div className={expandedMobile ? 'space-y-3' : 'hidden md:block space-y-3'}>
@@ -75,14 +75,14 @@ export default function AboutSection() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.08}>
-            <Card className="h-full hover:shadow-md">
+          <Reveal delay={0.08} className="min-w-0">
+            <Card className="h-full hover:shadow-md overflow-hidden">
               <CardHeader className="p-4 sm:p-6 pb-3">
                 <CardTitle className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">
                   Datos rápidos
                 </CardTitle>
               </CardHeader>
-              <CardContent className="p-4 sm:p-6 pt-0 grid grid-cols-2 md:grid-cols-1 gap-3 text-xs sm:text-sm text-muted-foreground">
+              <CardContent className="p-4 sm:p-6 pt-0 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3 text-xs sm:text-sm text-muted-foreground">
                 <div className="flex items-center gap-2.5">
                   <MapPin className="w-4 h-4 text-primary shrink-0" />
                   <span className="truncate">{PROFILE.location}</span>

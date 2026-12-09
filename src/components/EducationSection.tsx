@@ -57,7 +57,7 @@ export default function EducationSection() {
   const [showAllMobile, setShowAllMobile] = useState(false);
 
   return (
-    <section id="education" className="px-4 sm:px-5 md:px-8 py-11 md:py-20 bg-secondary/40">
+    <section id="education" className="overflow-x-clip px-4 sm:px-5 md:px-8 py-11 md:py-20 bg-secondary/40">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           icon={<GraduationCap className="w-5 h-5 md:w-6 md:h-6" />}

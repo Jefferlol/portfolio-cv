@@ -13,7 +13,7 @@ export default function ExperienceSection() {
   };
 
   return (
-    <section id="experience" className="px-4 sm:px-5 md:px-8 py-11 md:py-20 bg-background">
+    <section id="experience" className="overflow-x-clip px-4 sm:px-5 md:px-8 py-11 md:py-20 bg-background">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           icon={<History className="w-5 h-5 md:w-6 md:h-6" />}

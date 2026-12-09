@@ -159,7 +159,7 @@ export default function ContactSection({ turnstileSiteKey = '' }: ContactSection
   }
 
   return (
-    <section id="contact" className="px-4 sm:px-5 md:px-8 py-11 md:py-20 bg-background">
+    <section id="contact" className="overflow-x-clip px-4 sm:px-5 md:px-8 py-11 md:py-20 bg-background">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           icon={<AtSign className="w-5 h-5 md:w-6 md:h-6" />}
@@ -169,11 +169,11 @@ export default function ContactSection({ turnstileSiteKey = '' }: ContactSection
 
         <div className="grid lg:grid-cols-2 gap-6 md:gap-10">
           {/* Left: Compact 2x2 Direct channels */}
-          <Reveal className="space-y-3">
+          <Reveal className="space-y-3 min-w-0">
             <div className="grid grid-cols-2 gap-3">
-              <a href={`mailto:${PROFILE.email}`} className="block">
-                <Card className="h-full hover:shadow-md hover:-translate-y-0.5">
-                  <CardContent className="p-4 flex flex-col gap-2">
+              <a href={`mailto:${PROFILE.email}`} className="block min-w-0">
+                <Card className="h-full overflow-hidden hover:shadow-md hover:-translate-y-0.5">
+                  <CardContent className="p-3.5 sm:p-4 flex flex-col gap-2 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-900/30 flex items-center justify-center">
                       <Mail className="w-4 h-4 text-primary" />
                     </div>
@@ -193,18 +193,18 @@ export default function ContactSection({ turnstileSiteKey = '' }: ContactSection
                 href={PROFILE.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block"
+                className="block min-w-0"
               >
-                <Card className="h-full hover:shadow-md hover:-translate-y-0.5">
-                  <CardContent className="p-4 flex flex-col gap-2">
+                <Card className="h-full overflow-hidden hover:shadow-md hover:-translate-y-0.5">
+                  <CardContent className="p-3.5 sm:p-4 flex flex-col gap-2 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-green-50 dark:bg-green-900/20 flex items-center justify-center">
                       <MessageSquare className="w-4 h-4 text-green-600 dark:text-green-400" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-[10px] text-muted-foreground uppercase tracking-wide">
                         WhatsApp
                       </p>
-                      <p className="text-xs sm:text-sm font-semibold text-foreground">
+                      <p className="text-xs sm:text-sm font-semibold text-foreground truncate">
                         {PROFILE.phone}
                       </p>
                     </div>
@@ -216,18 +216,18 @@ export default function ContactSection({ turnstileSiteKey = '' }: ContactSection
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block"
+                className="block min-w-0"
               >
-                <Card className="h-full hover:shadow-md hover:-translate-y-0.5">
-                  <CardContent className="p-4 flex flex-col gap-2">
+                <Card className="h-full overflow-hidden hover:shadow-md hover:-translate-y-0.5">
+                  <CardContent className="p-3.5 sm:p-4 flex flex-col gap-2 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center">
                       <Briefcase className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-[10px] text-muted-foreground uppercase tracking-wide">
                         LinkedIn
                       </p>
-                      <p className="text-xs sm:text-sm font-semibold text-primary">
+                      <p className="text-xs sm:text-sm font-semibold text-primary truncate">
                         Ver perfil ↗
                       </p>
                     </div>
@@ -239,18 +239,18 @@ export default function ContactSection({ turnstileSiteKey = '' }: ContactSection
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block"
+                className="block min-w-0"
               >
-                <Card className="h-full hover:shadow-md hover:-translate-y-0.5">
-                  <CardContent className="p-4 flex flex-col gap-2">
+                <Card className="h-full overflow-hidden hover:shadow-md hover:-translate-y-0.5">
+                  <CardContent className="p-3.5 sm:p-4 flex flex-col gap-2 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-secondary flex items-center justify-center">
                       <Code2 className="w-4 h-4 text-foreground/80" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-[10px] text-muted-foreground uppercase tracking-wide">
                         GitHub
                       </p>
-                      <p className="text-xs sm:text-sm font-semibold text-primary">
+                      <p className="text-xs sm:text-sm font-semibold text-primary truncate">
                         @Jefferlol ↗
                       </p>
                     </div>
